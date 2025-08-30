@@ -1,0 +1,93 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* --- Estilos del Login (CORREGIDO) --- */
+.login-container {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-container h2 {
+    cursor: default; /* Para que no parezca un botón */
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+
+/* --- NUEVO: Estilo para el mensaje de error --- */
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* --- Estilos del Panel --- */
+.panel-container {
+    width: 95%;
+    max-width: 1200px;
+    background-color: #fff;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+th, td {
+    padding: 0.8rem 1rem;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+    font-size: 0.9em;
+    vertical-align: top;
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: 600;
+}
+
+/* --- NUEVO: Estilo para mostrar el User Agent completo --- */
+.user-agent-full {
+    max-width: 400px;      /* Ancho máximo antes de romper la línea */
+    white-space: normal;  /* Permite que el texto se ajuste */
+    word-break: break-all;/* Rompe palabras largas si es necesario */
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    text-decoration: none;
+    color: #3498db;
+    font-weight: 500;
+}

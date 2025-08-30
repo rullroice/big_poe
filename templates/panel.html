@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Datos Recopilados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="panel-container">
+        <h1>Panel de Datos Recopilados</h1>
+        <p>Estos son los datos capturados por el formulario de simulación.</p>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Usuario</th>
+                        <th>Contraseña (Prueba)</th>
+                        <th>IP Local</th>
+                        <th>User Agent (Completo)</th>
+                        <th>Cookie Demo</th>
+                        <th>Geolocalización</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{ row['timestamp'] }}</td>
+                        <td>{{ row['username'] }}</td>
+                        <td>{{ row['password'] }}</td>
+                        <td>{{ row['ip_address'] }}</td>
+                        <!-- Usamos la nueva clase para mostrar el texto completo -->
+                        <td class="user-agent-full">{{ row['user_agent'] }}</td>
+                        <td>{{ row['cookie_data'] }}</td>
+                        <td>
+                            {% if row['latitude'] and row['longitude'] %}
+                                Lat: {{ "%.4f"|format(row['latitude']) }}, Lon: {{ "%.4f"|format(row['longitude']) }}
+                            {% else %}
+                                No disponible
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">Aún no se han registrado datos.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <a href="{{ url_for('home') }}" class="back-link">← Volver a la página de Login</a>
+    </div>
+</body>
+</html>
